@@ -63,8 +63,8 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.rgb(0x06, 0x08, 0x0A))
             addView(column)
             setOnApplyWindowInsetsListener { _, insets ->
-                val bars = insets.getInsets(WindowInsets.Type.systemBars())
-                column.setPadding(pad, pad + bars.top, pad, pad + bars.bottom)
+                val bars = Ui.bars(insets)
+                column.setPadding(pad, pad + bars[0], pad, pad + bars[1])
                 insets
             }
         }

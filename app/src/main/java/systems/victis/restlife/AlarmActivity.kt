@@ -29,8 +29,8 @@ class AlarmActivity : Activity() {
             setBackgroundColor(Color.rgb(0x06, 0x08, 0x0A))
             setPadding(pad, pad, pad, pad)
             setOnApplyWindowInsetsListener { v, insets ->
-                val bars = insets.getInsets(WindowInsets.Type.systemBars())
-                v.setPadding(pad, pad + bars.top, pad, pad + bars.bottom)
+                val bars = Ui.bars(insets)
+                v.setPadding(pad, pad + bars[0], pad, pad + bars[1])
                 insets
             }
         }

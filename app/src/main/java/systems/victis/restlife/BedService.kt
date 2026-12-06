@@ -3,8 +3,10 @@ package systems.victis.restlife
 import android.app.Notification
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -89,6 +91,13 @@ class BedService : Service(), SensorEventListener {
     private var windowOpen = false
     private var wakeLock: PowerManager.WakeLock? = null
 
+    // Taken off the charger: a night that started on its own ends once bedtime hours are over (AutoBedCheck.unplugged).
+    // Android only sends this to a receiver registered while running, so bed mode listens for it itself.
+    private var unplugRegistered = false
+    private val unplug = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) { AutoBedCheck.unplugged(this@BedService) }
+    }
+
     private val saver = object : Runnable {
         override fun run() {
             save()
@@ -161,6 +170,11 @@ class BedService : Service(), SensorEventListener {
             sensors = listOfNotNull(accel, sm.getDefaultSensor(Sensor.TYPE_GYROSCOPE))
             listen(BATCH_US)
             running = true
+            try {
+                val filter = IntentFilter(Intent.ACTION_POWER_DISCONNECTED)
+                if (Build.VERSION.SDK_INT >= 33) registerReceiver(unplug, filter, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(unplug, filter)
+                unplugRegistered = true
+            } catch (_: RuntimeException) {}
             AutoBedCheck.disarm(this)
             handler.postDelayed(saver, SAVE_EVERY_MS)
             handler.postDelayed(flushEarly, FLUSH_MS)
@@ -283,6 +297,7 @@ class BedService : Service(), SensorEventListener {
 
     override fun onDestroy() {
         sensorManager?.unregisterListener(this)
+        if (unplugRegistered) { try { unregisterReceiver(unplug) } catch (_: RuntimeException) {}; unplugRegistered = false }
         handler.removeCallbacksAndMessages(null)
         save()
         if (ringing) Buzz.stop(this)

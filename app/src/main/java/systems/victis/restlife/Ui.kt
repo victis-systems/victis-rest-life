@@ -7,15 +7,23 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.view.WindowInsets
 import android.widget.LinearLayout
 import android.widget.TextView
 import systems.victis.restlife.core.MotionNight
 
 /** Colours, sizes and the two small charts. The phone's own font only. Same look as the Victis Launcher. */
 object Ui {
+
+    /** The status and navigation bar heights (top, bottom). getInsets needs Android 11; Android 10 has the older call. */
+    @Suppress("DEPRECATION")
+    fun bars(insets: WindowInsets): IntArray =
+        if (Build.VERSION.SDK_INT >= 30) insets.getInsets(WindowInsets.Type.systemBars()).let { intArrayOf(it.top, it.bottom) }
+        else intArrayOf(insets.systemWindowInsetTop, insets.systemWindowInsetBottom)
     val TEXT = Color.WHITE
     val MUTED = Color.argb(0xB3, 0xFF, 0xFF, 0xFF)
     val ACCENT = Color.rgb(0x2E, 0xC4, 0xB6) // Victis teal

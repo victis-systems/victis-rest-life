@@ -65,7 +65,7 @@ object Backup {
      */
     fun parse(bytes: ByteArray): Map<String, Any>? {
         if (bytes.size > MAX_BYTES) return null
-        val text = bytes.toString(Charsets.UTF_8).removePrefix("﻿")
+        val text = bytes.toString(Charsets.UTF_8).removePrefix("\uFEFF")
         // Every line the app writes ends with a newline, so a file that doesn't was cut short
         // (a copy that stopped part way). Loading it would replace everything with half the data.
         if (!text.endsWith("\n")) return null

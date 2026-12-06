@@ -38,7 +38,8 @@ scroll_down() {
 }
 open_app() { sh am start -W -n "$PKG/.MainActivity" >/dev/null; }
 # Opens the app and scrolls until text $1 shows; prints the screen.
-find_text() { local xml; open_app; xml=$(ui 3); for _ in $(seq 1 14); do has "$xml" "$1" && break; scroll_down; xml=$(ui 1); done; echo "$xml"; }
+# Starts from the top, since the app reopens where it was left and the text may be above it.
+find_text() { local xml; to_top; xml=$(ui 3); for _ in $(seq 1 14); do has "$xml" "$1" && break; scroll_down; xml=$(ui 1); done; echo "$xml"; }
 # Opens the app and scrolls back to the top.
 to_top() { open_app; for _ in 1 2 3 4 5 6; do adb shell input swipe 500 400 500 1800 200; done; }
 prefs() { sh run-as $PKG cat shared_prefs/restlife.xml 2>/dev/null; }
@@ -46,8 +47,12 @@ pref_val() { prefs | grep -o "name=\"$1\"[^/]*" | grep -o 'value="[^"]*"' | cut 
 hook() { sh am broadcast -n "$HOOK" -a "$PKG.debug.$1" "${@:2}" >/dev/null; }
 hook_answer() { sh am broadcast -n "$HOOK" -a "$PKG.debug.$1" "${@:2}" | grep -o 'data="[^"]*"' | cut -d'"' -f2; }
 # Screen events the app logged since device time $1 (ms), as 0 (off) and 1 (on).
-screen_since() { prefs | grep -oE '[0-9]{13} [01] -?[0-9]+' | awk -v t="$1" '$1 >= t { printf "%s", $2 }'; }
-rest_lines() { prefs | sed -n '/name="rests"/,/<\/string>/p' | grep -oE '[0-9]{13} [0-9]{13} [01]'; }
+# One saved list by name, one entry per line (the file keeps a list on one line, &#10; between entries, prefs in any order).
+pref_list() { prefs | grep -o "name=\"$1\">[^<]*" | sed "s/^name=\"$1\">//; s/&#10;/\n/g"; }
+screen_since() { pref_list screen.log | grep -oE '^[0-9]{13} [01] -?[0-9]+$' | awk -v t="$1" '$1 >= t { printf "%s", $2 }'; }
+rest_lines() { pref_list rests | grep -oE '^[0-9]{13} [0-9]{13} [01]$'; }
+# The background job (RestJob) runs about every 15 minutes; this runs it now.
+run_job() { sh cmd jobscheduler run -f $PKG 7101 >/dev/null 2>&1; }
 notes() { sh dumpsys notification --noredact; }
 device_ms() { echo $(( $(sh date +%s) * 1000 )); }
 sensor() { adb emu sensor set "$@" >/dev/null 2>&1; }
@@ -75,6 +80,8 @@ EXTRA=$(grep -o 'android.permission.[A-Z_]*' <<<"$PERMS" | sort -u | grep -v -x 
 if [ -z "$EXTRA" ]; then pass "2b asks only for the expected permissions"; else fail "2b unexpected permissions: $EXTRA"; fi
 
 # 3. First open with nothing granted: the welcome, then the set-up card, and no crash
+# pm clear keeps Usage access from an earlier run, so take it back first.
+sh appops set $PKG GET_USAGE_STATS default
 sh pm clear $PKG >/dev/null
 open_app
 XML=$(ui 3); shot 03-welcome
@@ -94,6 +101,9 @@ XML=$(ui 3)
 if has "$XML" 'Open Usage access'; then fail "4 stops offering Usage access once given"; else pass "4 stops offering Usage access once given"; fi
 
 # 5. A night from screen history: off 8 h ago, a 1-minute look at the phone, on 1 h ago
+# Usage access is held back for 5 to 8 so only these made-up screen times count: an emulator that has been used
+# for a while has real screen on/off times in Android's record, and those would cut the made-up night short.
+sh appops set $PKG GET_USAGE_STATS ignore
 hook CLEAR
 T=$(device_ms)
 hook SCREEN --ez on false --el time $((T - 8 * H))
@@ -146,6 +156,7 @@ else
 fi
 
 # 9. The real screen going off and on is copied from Android's record
+sh appops set $PKG GET_USAGE_STATS allow
 T0=$(device_ms)
 adb shell input keyevent KEYCODE_SLEEP; sleep 5
 wake_up; sleep 2
@@ -163,7 +174,9 @@ XML=$(find_text 'Start bed mode')
 if tap_text "Start bed mode"; then
   sleep 3
   if service_up BedService; then pass "11 bed mode starts"; else fail "11 bed mode starts"; fi
-  if has "$(notes)" 'Bed mode is on'; then pass "11b bed mode shows its notification"; else fail "11b bed mode shows its notification"; fi
+  # Android may hold a new foreground service's notification back for up to 10 seconds.
+  NOTE=0; for _ in $(seq 1 10); do has "$(notes)" 'Bed mode is on' && { NOTE=1; break; }; sleep 2; done
+  if [ "$NOTE" = 1 ]; then pass "11b bed mode shows its notification"; else fail "11b bed mode shows its notification"; fi
   for _ in $(seq 1 40); do sensor acceleration "0.$((RANDOM % 9)):0.$((RANDOM % 9)):9.8"; sleep 2; done
   shot 11-bed-on
   to_top
@@ -224,6 +237,9 @@ hook AUTOBED --ei delay 6
 sensor light 300; sensor proximity 10; sensor acceleration 0:0:9.8
 adb emu power ac on >/dev/null 2>&1
 adb shell input keyevent KEYCODE_SLEEP
+sleep 3
+# Android doesn't tell an app the charger went in; the background job looks while charging, then rechecks by itself.
+run_job
 sleep 25
 if service_up BedService; then fail "13 a lit room does not start bed mode"; else pass "13 a lit room does not start bed mode"; fi
 sensor light 1; sensor proximity 0; sensor acceleration 0:0:-9.8
