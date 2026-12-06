@@ -1,0 +1,20 @@
+package systems.victis.restlife
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+
+/** After a restart: bed mode and its alarm come back on, and the background job is checked. */
+class BootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
+        val store = Store(context)
+        RestJob.schedule(context)
+        val bed = store.bedStartMs
+        if (bed > 0 && System.currentTimeMillis() - bed < 12 * 60 * 60_000L) {
+            BedService.launch(context)
+        } else if (bed > 0) store.bedStartMs = 0
+        // Alarms don't survive a restart: a phone restarted while charging at night is looked at again.
+        AutoBedCheck.arm(context)
+    }
+}

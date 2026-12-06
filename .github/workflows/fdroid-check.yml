@@ -1,0 +1,38 @@
+# F-Droid check: every Victis app is built for F-Droid (see .github/fdroid/F-DROID.md).
+# It only reads files. It needs no secrets and sends nothing anywhere.
+name: F-Droid check
+
+# Minutes-saving: no runs on push; pull requests to main or by hand only.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fdroid-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fdroid-check:
+    name: F-Droid check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check the repo against the F-Droid standard
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "pull_request" ] && git rev-parse -q --verify HEAD^1 >/dev/null; then
+            git worktree add -q --detach "$RUNNER_TEMP/base" HEAD^1
+            python3 .github/fdroid/fdroid-check.py . --repo-name "$REPO_NAME" --baseline "$RUNNER_TEMP/base" --github
+          else
+            python3 .github/fdroid/fdroid-check.py . --repo-name "$REPO_NAME" --github
+          fi

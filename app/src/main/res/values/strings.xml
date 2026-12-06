@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rest Life</string>
+    <string name="tagline">Your rest, worked out from when your screen was off. Nothing leaves your phone.</string>
+    <string name="h_m">%1$dh %2$02dm</string>
+    <string name="hours_n">%1$d hours</string>
+    <string name="minutes_n">%1$d minutes</string>
+    <string name="less">Less %1$s</string>
+    <string name="more">More %1$s</string>
+    <string name="cancel">Cancel</string>
+    <string name="not_now">Not now</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to Rest Life</string>
+    <string name="welcome_text">Rest Life works out when you rested from the times your screen was off and your phone sat still. To see screen times it needs Usage access, which you turn on in your phone\'s settings. Nothing you do in apps is read, only when the screen went on and off, and it all stays on this phone.</string>
+    <string name="welcome_ok">Turn it on</string>
+
+    <!-- Set up -->
+    <string name="setup">Set up</string>
+    <string name="usage_explain">Turn on Usage access for Rest Life so it can see when your screen went off and on. It never reads what you did in apps.</string>
+    <string name="usage_button">Open Usage access</string>
+    <string name="usage_without">Without it, you can still add rests yourself and use bed mode and the alarm.</string>
+    <string name="usage_missing">Find Rest Life under Usage access in Settings and turn it on.</string>
+    <string name="usage_on">Usage access is on, so rests are found from your screen times.</string>
+    <string name="usage_change">Usage access settings</string>
+
+    <!-- Last rest -->
+    <string name="last_rest">Last rest</string>
+    <string name="rest_none">No rest found yet. A rest shows once your screen has been off for a few hours.</string>
+    <string name="rest_none_no_access">No rests yet. Turn on Usage access, or add one yourself.</string>
+    <string name="rest_from_to">%1$s to %2$s</string>
+    <string name="rest_you_set">You set this one.</string>
+    <string name="rest_estimated">Worked out from your screen times.</string>
+    <string name="rest_fix">Fix times</string>
+    <string name="rest_add">Add a rest</string>
+    <string name="rest_delete">Delete</string>
+    <string name="rest_delete_sure">Delete this rest? Rest Life won\'t find it again from your screen times.</string>
+    <string name="rest_lay_down">When did you lie down?</string>
+    <string name="rest_woke">When did you get up?</string>
+    <string name="rest_future">That time hasn\'t happened yet.</string>
+    <string name="rest_row">%1$s, %2$s to %3$s, %4$s</string>
+    <string name="rest_row_set">(you set)</string>
+    <string name="rests">Rests</string>
+    <string name="rests_tap">Tap a rest to fix or delete it.</string>
+
+    <!-- Bed mode -->
+    <string name="bed_mode">Bed mode</string>
+    <string name="bed_explain">Start bed mode when you lie down and leave the phone on the bed. It notes how still your night was and can wake you gently.</string>
+    <string name="bed_start">Start bed mode</string>
+    <string name="bed_stop">I\'m up</string>
+    <string name="bed_on_since">On since %1$s</string>
+    <string name="bed_started_auto">Started by itself because the phone was charging, dark and still.</string>
+    <string name="bed_refused">Bed mode couldn\'t start. Check that Rest Life may show notifications.</string>
+    <string name="bed_title">Bed mode is on</string>
+    <string name="bed_text">Noting how still the night is.</string>
+    <string name="bed_text_auto">Started by itself. Tap I\'m up if you aren\'t in bed.</string>
+    <string name="bed_text_alarm">Alarm around %1$s.</string>
+    <string name="sensors_off_title">Bed mode stopped</string>
+    <string name="sensors_off_text">The phone turned off its motion sensors, so bed mode had to stop.</string>
+    <string name="last_night_heading">Last night in bed mode</string>
+    <string name="night_of">%1$s: %2$s in bed</string>
+    <string name="night_split">Still %1$s, light %2$s, restless %3$s</string>
+    <string name="night_settled">Settled after %1$d minutes, %2$d restless spells</string>
+
+    <!-- Week -->
+    <string name="week">This week</string>
+    <string name="week_empty">No rests this week yet.</string>
+    <string name="week_average">Average %1$s a day over %2$d days</string>
+    <string name="week_steady">Bedtime moves about %1$s from night to night.</string>
+    <string name="week_short">%1$s short of your %2$s goal this week.</string>
+    <string name="week_met">You met your %1$s goal every day this week.</string>
+
+    <!-- Alarm -->
+    <string name="alarm_heading">Wake up</string>
+    <string name="smart_alarm_setting">Gentle alarm</string>
+    <string name="smart_alarm_explain">In bed mode, wakes you in a light moment before your wake time.</string>
+    <string name="wake_at">Wake by %1$s</string>
+    <string name="wake_title">Wake by</string>
+    <string name="alarm_window_setting">Wake up to this much early</string>
+    <string name="alarm_sound_setting">Soft chime</string>
+    <string name="alarm_sound_explain">Plays a quiet chime that slowly gets louder. Off means buzz only.</string>
+    <string name="alarm_set_for">Alarm set for %1$s</string>
+    <string name="alarm_title">Time to get up</string>
+    <string name="alarm_text">Good morning.</string>
+    <string name="alarm_snooze">Snooze 9 minutes</string>
+    <string name="alarm_early">You were stirring, so this is %1$d minutes early.</string>
+    <string name="alarm_woke_early">The alarm woke you %1$d minutes early, at %2$s, in a light moment.</string>
+    <string name="auto_bed_setting">Start bed mode by itself</string>
+    <string name="auto_bed_explain">If the phone is charging, dark and still during these hours, bed mode starts on its own.</string>
+    <string name="auto_hours">Between %1$s and %2$s</string>
+    <string name="auto_from_title">From</string>
+    <string name="auto_to_title">Until</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="goal_setting">Rest goal each day</string>
+    <string name="min_rest_setting">Shortest rest that counts</string>
+    <string name="min_rest_explain">Screen-off times shorter than this aren\'t counted as rest.</string>
+    <string name="pocket_explain">Pocket check: the step counter tells a phone left in a pocket or bag apart from real rest.</string>
+    <string name="pocket_button">Turn on pocket check</string>
+    <string name="pocket_on">Pocket check is on.</string>
+
+    <!-- Your data -->
+    <string name="your_data">Your data</string>
+    <string name="privacy_line">Rest Life has no internet access. Everything stays on this phone until you save it somewhere.</string>
+    <string name="backup_save">Save a backup</string>
+    <string name="backup_load">Load a backup</string>
+    <string name="backup_done">Done.</string>
+    <string name="backup_failed">That file isn\'t a Rest Life backup.</string>
+    <string name="csv_save">Save as a spreadsheet</string>
+    <string name="computer_line">On a computer, open the Rest Life page and load your backup to see the same rests.</string>
+    <string name="no_files">No app to pick a file with was found.</string>
+
+    <!-- Learn more -->
+    <string name="learn_more">Learn more</string>
+    <string name="learn_sleep_basics">Sleep habits, the basics</string>
+    <string name="learn_shift_work">Sleep tips for shift work</string>
+    <string name="learn_how_much">How much sleep adults need</string>
+    <string name="no_browser">No app to open the link was found.</string>
+    <string name="about_line">Rest Life %1$s. Free and open source, Apache 2.0.</string>
+
+    <!-- Notification channels -->
+    <string name="ch_bed">Bed mode</string>
+    <string name="ch_alarm">Alarm</string>
+</resources>

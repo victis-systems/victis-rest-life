@@ -1,0 +1,12 @@
+{
+  "name": "victis-rest-life-tests",
+  "private": true,
+  "description": "Tests for the Rest Life computer page. Not part of the app; nothing here ships.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test --test-force-exit tests/rest.test.cjs tests/page.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "25.0.1"
+  }
+}

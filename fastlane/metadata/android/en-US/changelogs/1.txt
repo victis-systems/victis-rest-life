@@ -1,0 +1,6 @@
+First release.
+- Finds your rests from screen-off time, with an optional pocket check.
+- Fix, add or delete rests.
+- Your week: hours each day, average, bedtime steadiness.
+- Bed mode, gentle alarm with a soft chime, and bed mode that starts by itself.
+- Backup file, spreadsheet, and a computer page that opens the backup.

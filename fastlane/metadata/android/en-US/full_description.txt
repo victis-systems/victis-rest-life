@@ -1,0 +1,27 @@
+Rest Life works out how long you rested from the times your phone's screen was off and the phone sat still. You don't have to wear anything, switch home screens or remember to press a button.
+
+<b>How it works</b>
+* Turn on Usage access once. Rest Life then sees when the screen went off and on. It never reads which apps you used or what you did in them.
+* A screen-off stretch of three hours or more is a rest (you can change it to anything from two to six hours). A quick look at the clock in the night doesn't split it.
+* Pocket check (optional): the phone's step counter tells a phone left in a pocket or bag apart from real rest.
+* Fix a rest's times, add one yourself, or delete one that wasn't a rest. Rest Life won't find a deleted one again.
+* Night shift? Daytime rest counts the same.
+
+<b>Your week</b>
+* Hours of rest each day against your goal.
+* Your average, how far short of your goal the week fell, and how steady your bedtime was. No scores or grades.
+
+<b>Bed mode and a gentle alarm (optional)</b>
+* Leave the phone on the bed and bed mode notes how still your night was: still, light and restless minutes.
+* The gentle alarm wakes you in a light moment up to an hour before your wake time, with a buzz and a soft chime that slowly gets louder.
+* Bed mode can start by itself when the phone is charging, dark and still during the hours you pick.
+
+<b>Your data stays yours</b>
+* Rest Life has no internet permission. Nothing can leave the phone.
+* No account, no ads, no tracking, no Google services.
+* Save a backup as a plain text file, or your rests as a spreadsheet. A free computer page opens the same backup.
+
+<b>WHAT MAKES IT DIFFERENT</b> (draft 2026-12-06; the F-Droid search is run again on the day it's filed)
+Rest tracking with nothing to wear and no home screen to switch: it works from screen-off time alone, with an optional pocket check from the step counter. No internet permission at all, a plain text backup you can read, and a computer page that opens the same file.
+
+Learn more: Rest Life links to a few YouTube searches about sleep habits. They open in your browser or YouTube app only when you tap them.

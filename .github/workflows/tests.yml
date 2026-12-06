@@ -1,0 +1,35 @@
+# Unit tests for the app's logic and the computer page. No emulator, no secrets, nothing signed.
+name: Tests
+
+# Minutes-saving: no runs on push; pull requests to main or by hand only.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: App unit tests
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+      - name: Computer page tests
+        run: npm ci && npm test

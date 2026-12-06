@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rest Life</title>
+  <meta name="description" content="See your rests on a computer from your Rest Life backup. Nothing is sent anywhere." />
+  <meta name="theme-color" content="#06080A" />
+  <link rel="icon" href="icon-192.png" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'" />
+  <style>
+    /* System fonts only: nothing is loaded from outside the page. */
+    :root {
+      --bg: #06080A; --card: #11161a; --line: #24303a; --text: #eef3f5; --soft: #a9b8c0; --faint: #7d8d96;
+      --accent: #2EC4B6; --accent-ink: #032420; --bad: #ff8a80;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 var(--font); }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: var(--accent); }
+    main { max-width: 720px; margin: 0 auto; padding: 20px 16px 80px; }
+    h1 { font-size: 30px; margin: 4px 0; }
+    h2 { font-size: 20px; margin: 26px 0 8px; }
+    p { margin: 6px 0 10px; }
+    .soft { color: var(--soft); }
+    .faint { color: var(--faint); font-size: 15px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 12px 0; }
+    .big { font-size: 38px; font-weight: 700; line-height: 1.1; margin: 4px 0; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn { min-height: 48px; padding: 8px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); font-weight: 600; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .btn.small { min-height: 38px; padding: 4px 12px; font-size: 15px; }
+    .btn.danger { color: var(--bad); }
+    label.btn { display: inline-flex; align-items: center; }
+    input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    input[type=datetime-local], select { min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: #0b0f12; }
+    .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 150px; margin: 10px 0 4px; position: relative; }
+    .bar { background: var(--accent); border-radius: 6px 6px 2px 2px; min-height: 2px; }
+    .bar.empty { background: var(--line); }
+    .goal { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--soft); }
+    .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; font-size: 13px; color: var(--faint); }
+    ul.rests { list-style: none; padding: 0; margin: 0; }
+    ul.rests li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .msg { min-height: 1.5em; color: var(--accent); }
+    .msg.bad { color: var(--bad); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Rest Life</h1>
+  <p class="soft">Your rests on a computer. Open the backup you saved on your phone. Nothing is sent anywhere; it stays in this browser.</p>
+
+  <div class="card">
+    <div class="row">
+      <label class="btn primary" for="file">Open a backup<input type="file" id="file" accept=".txt,text/plain" /></label>
+      <button class="btn" id="save" type="button">Save a backup</button>
+      <button class="btn" id="csv" type="button">Save as a spreadsheet</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="faint">On the phone: Rest Life, Your data, Save a backup. Bring the file here, then save it again and load it on the phone to keep changes you make here.</p>
+  </div>
+
+  <section id="empty">
+    <h2>No rests yet</h2>
+    <p class="soft">Open a backup from your phone, or add a rest below.</p>
+  </section>
+
+  <section id="last" hidden>
+    <h2>Last rest</h2>
+    <div class="card">
+      <div class="big" id="last-len"></div>
+      <p id="last-when"></p>
+      <p class="faint" id="last-how"></p>
+    </div>
+  </section>
+
+  <section id="weekbox" hidden>
+    <h2>This week</h2>
+    <div class="card">
+      <div class="bars" id="bars" role="img"></div>
+      <div class="days" id="days"></div>
+      <p id="week-avg"></p>
+      <p class="faint" id="week-steady"></p>
+      <p class="faint" id="week-goal"></p>
+    </div>
+  </section>
+
+  <h2>Rests</h2>
+  <div class="card">
+    <ul class="rests" id="list"></ul>
+    <form id="add" class="row" style="margin-top:12px">
+      <label>Lay down <input type="datetime-local" id="start" required /></label>
+      <label>Got up <input type="datetime-local" id="end" required /></label>
+      <button class="btn primary" type="submit" id="add-btn">Add a rest</button>
+      <button class="btn" type="button" id="cancel-fix" hidden>Cancel</button>
+    </form>
+  </div>
+
+  <section id="nightsbox" hidden>
+    <h2>Nights in bed mode</h2>
+    <div class="card"><ul class="rests" id="nights"></ul></div>
+  </section>
+
+  <h2>Settings</h2>
+  <div class="card">
+    <label>Rest goal each day
+      <select id="goal"></select>
+    </label>
+  </div>
+
+  <h2>Learn more</h2>
+  <div class="card">
+    <p><a href="https://www.youtube.com/results?search_query=sleep+hygiene+basics" target="_blank" rel="noopener noreferrer">Sleep habits, the basics</a></p>
+    <p><a href="https://www.youtube.com/results?search_query=shift+work+sleep+tips" target="_blank" rel="noopener noreferrer">Sleep tips for shift work</a></p>
+    <p><a href="https://www.youtube.com/results?search_query=how+much+sleep+do+adults+need" target="_blank" rel="noopener noreferrer">How much sleep adults need</a></p>
+  </div>
+  <p class="faint">Rest Life is free and open source, Apache 2.0. No account, no ads, no tracking.</p>
+</main>
+<script src="rest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
