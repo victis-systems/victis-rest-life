@@ -28,3 +28,5 @@ See [BUILD.md](BUILD.md).
 ## Privacy
 
 See [PRIVACY.md](PRIVACY.md). Short version: The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone. Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send.
+
+Note: possible F-Droid upload.
