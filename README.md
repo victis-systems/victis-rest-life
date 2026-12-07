@@ -28,3 +28,5 @@ See [BUILD.md](BUILD.md).
 ## Privacy
 
 See [PRIVACY.md](PRIVACY.md). Short version: there is no internet permission, so nothing can leave the phone.
+
+Note: possible F-Droid upload.
