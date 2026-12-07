@@ -17,11 +17,14 @@ Rest Life works out how long you rested from the times your phone's screen was o
 * Bed mode can start by itself when the phone is charging, dark and still during the hours you pick.
 
 <b>Your data stays yours</b>
-* Rest Life has no internet permission. Nothing can leave the phone.
+* The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone.
 * No account, no ads, no tracking, no Google services.
 * Save a backup as a plain text file, or your rests as a spreadsheet. A free computer page opens the same backup.
 
+<b>NON-FREE NETWORK SERVICES</b>
+Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send. The bug intake's code is private.
+
 <b>WHAT MAKES IT DIFFERENT</b> (draft 2026-12-06; the F-Droid search is run again on the day it's filed)
-Rest tracking with nothing to wear and no home screen to switch: it works from screen-off time alone, with an optional pocket check from the step counter. No internet permission at all, a plain text backup you can read, and a computer page that opens the same file.
+Rest tracking with nothing to wear and no home screen to switch: it works from screen-off time alone, with an optional pocket check from the step counter. The internet is used only to send a bug report you write, a plain text backup you can read, and a computer page that opens the same file.
 
 Learn more: Rest Life links to a few YouTube searches about sleep habits. They open in your browser or YouTube app only when you tap them.

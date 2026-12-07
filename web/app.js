@@ -1,4 +1,5 @@
-/* Rest Life computer page. Everything stays in this browser (localStorage); nothing is sent anywhere. */
+/* Rest Life computer page. Everything stays in this browser (localStorage); nothing is sent anywhere, except a bug
+ * report the person writes and sends with Report a bug (victis-report-bug.js, to bugs.victis.systems). */
 (function () {
   'use strict';
   var R = window.RestLife;
@@ -138,6 +139,11 @@
   function today() { return R.dayKey(Date.now()); }
   $('save').addEventListener('click', function () { download('rest-life-backup-' + today() + '.txt', R.writeBackup(values), 'text/plain'); say('Backup saved.'); });
   $('csv').addEventListener('click', function () { download('rest-life-' + today() + '.csv', R.csv(R.rests(values)), 'text/csv'); say('Spreadsheet saved.'); });
+
+  // Report a bug (victis-report-bug.js): sends only what its screen shows, only on Send. Version matches the app's versionName.
+  var bugs = window.VictisReportBug;
+  if (bugs) bugs.init({ app: 'victis-rest-life', name: 'Rest Life', version: '1.0.0' });
+  $('report-bug').addEventListener('click', function () { if (bugs) bugs.open(); else say('Report a bug could not load. Reload the page and try again.', true); });
 
   render();
 })();

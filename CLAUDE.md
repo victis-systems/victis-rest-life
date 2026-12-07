@@ -7,7 +7,7 @@ Rest Life is a free Victis Life app: it works out rest from screen-off time (Usa
 - **Android only** for the app; the computer page is plain static HTML/JS.
 - **No Google at all.** No Google libraries, services, fonts, sign-in or ML Kit. The one exception is plain YouTube links (Learn more), which stay in every Victis app.
 - **No analytics, ads SDKs or tracking.**
-- **No internet permission.** Nothing leaves the phone. Don't add one without the owner's explicit approval.
+- **The internet permission is optional and only for Report a bug.** Derek, 2026-12-07: "add the internet permission and say internet permission is optional for all these apps. It only is ever needed for you to send us a bug report". The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone. Report a bug sends the person's words, the app version and the Android version to the Victis bug intake (`bugs.victis.systems`), only when they tap Send. Don't add any other network use without the owner's explicit approval.
 - **Permissive licenses only.** The app is Apache-2.0. No GPL, LGPL or AGPL code or dependencies.
 - **Never touch the owner's private personal launcher** (`victis-systems/victis-launcher`). Shared code comes from the public `victis-launcher-android`.
 - **Secrets never go in the repo**: keystores, key passwords, `local.properties`, `.env`, API keys. Check staged files before every commit.

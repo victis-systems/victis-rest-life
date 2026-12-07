@@ -102,7 +102,7 @@
 
     <!-- Your data -->
     <string name="your_data">Your data</string>
-    <string name="privacy_line">Rest Life has no internet access. Everything stays on this phone until you save it somewhere.</string>
+    <string name="privacy_line">The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone. Everything stays on this phone until you save it somewhere.</string>
     <string name="backup_save">Save a backup</string>
     <string name="backup_load">Load a backup</string>
     <string name="backup_done">Done.</string>
@@ -117,6 +117,8 @@
     <string name="learn_shift_work">Sleep tips for shift work</string>
     <string name="learn_how_much">How much sleep adults need</string>
     <string name="no_browser">No app to open the link was found.</string>
+    <string name="bug_line">Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send.</string>
+    <string name="report_bug">Report a bug</string>
     <string name="about_line">Rest Life %1$s. Free and open source, Apache 2.0.</string>
 
     <!-- Notification channels -->

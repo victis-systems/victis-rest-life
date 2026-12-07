@@ -72,11 +72,12 @@ adb logcat -c; adb logcat -b crash -c
 # 1. Install
 if adb install -r "$APK" >/dev/null; then pass "1 installs"; else fail "1 installs"; echo "Can't go on without the app."; exit 1; fi
 
-# 2. No internet permission, and only the permissions we expect
+# 2. Only the permissions we expect. Internet and network state are optional and only for Report a bug.
+# Derek, 2026-12-07: "add the internet permission and say internet permission is optional for all these apps. It only is ever needed for you to send us a bug report".
 PERMS=$(sh dumpsys package $PKG | sed -n '/requested permissions:/,/install permissions:/p')
 NET_PERM="android.permission.IN""TERNET"  # split so the F-Droid check does not read this test as the app using it
-if has "$PERMS" "$NET_PERM"; then fail "2 has no INTERNET permission"; else pass "2 has no INTERNET permission"; fi
-EXTRA=$(grep -o 'android.permission.[A-Z_]*' <<<"$PERMS" | sort -u | grep -v -x -E 'android.permission.(ACTIVITY_RECOGNITION|FOREGROUND_SERVICE|FOREGROUND_SERVICE_HEALTH|HIGH_SAMPLING_RATE_SENSORS|POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED|PACKAGE_USAGE_STATS|VIBRATE|WAKE_LOCK|USE_EXACT_ALARM|SCHEDULE_EXACT_ALARM|USE_FULL_SCREEN_INTENT|DUMP)' || true)
+if has "$PERMS" "$NET_PERM"; then pass "2 has the optional INTERNET permission (Report a bug only)"; else fail "2 has the optional INTERNET permission (Report a bug only)"; fi
+EXTRA=$(grep -o 'android.permission.[A-Z_]*' <<<"$PERMS" | sort -u | grep -v -x -E 'android.permission.(ACTIVITY_RECOGNITION|FOREGROUND_SERVICE|FOREGROUND_SERVICE_HEALTH|HIGH_SAMPLING_RATE_SENSORS|POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED|PACKAGE_USAGE_STATS|VIBRATE|WAKE_LOCK|USE_EXACT_ALARM|SCHEDULE_EXACT_ALARM|USE_FULL_SCREEN_INTENT|DUMP|INTERNET|ACCESS_NETWORK_STATE)' || true)
 if [ -z "$EXTRA" ]; then pass "2b asks only for the expected permissions"; else fail "2b unexpected permissions: $EXTRA"; fi
 
 # 3. First open with nothing granted: the welcome, then the set-up card, and no crash

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rest Life</title>
-  <meta name="description" content="See your rests on a computer from your Rest Life backup. Nothing is sent anywhere." />
+  <meta name="description" content="See your rests on a computer from your Rest Life backup. Your rests are never sent anywhere." />
   <meta name="theme-color" content="#06080A" />
   <link rel="icon" href="icon-192.png" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://bugs.victis.systems; form-action 'none'" />
   <style>
     /* System fonts only: nothing is loaded from outside the page. */
     :root {
@@ -110,6 +110,12 @@
     </label>
   </div>
 
+  <h2>Report a bug</h2>
+  <div class="card">
+    <p class="faint">Report a bug sends your words, the app version and the Android version (if any) to the Victis bug intake (bugs.victis.systems), only when you tap Send. Nothing else on this page goes online, and your rests stay in this browser.</p>
+    <button class="btn" id="report-bug" type="button">Report a bug</button>
+  </div>
+
   <h2>Learn more</h2>
   <div class="card">
     <p><a href="https://www.youtube.com/results?search_query=sleep+hygiene+basics" target="_blank" rel="noopener noreferrer">Sleep habits, the basics</a></p>
@@ -119,6 +125,7 @@
   <p class="faint">Rest Life is free and open source, Apache 2.0. No account, no ads, no tracking.</p>
 </main>
 <script src="rest.js"></script>
+<script src="victis-report-bug.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

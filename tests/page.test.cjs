@@ -8,7 +8,7 @@ const { JSDOM } = require('jsdom');
 const dir = path.join(__dirname, '..', 'web');
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 
-function page() {
+function page(opts = {}) {
   const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://dev.example/rest-life/' });
   const w = dom.window;
   const saved = [];
@@ -17,6 +17,8 @@ function page() {
   w.HTMLAnchorElement.prototype.click = function () {};
   w.confirm = () => true;
   w.eval(fs.readFileSync(path.join(dir, 'rest.js'), 'utf8'));
+  if (opts.fetch) w.fetch = opts.fetch;
+  if (opts.bugKit) w.eval(fs.readFileSync(path.join(dir, 'victis-report-bug.js'), 'utf8'));
   w.eval(fs.readFileSync(path.join(dir, 'app.js'), 'utf8'));
   return { w, d: w.document, saved };
 }
@@ -56,6 +58,37 @@ test('the page loads nothing from outside and has the YouTube links', () => {
   assert.equal(links.length, 3);
   assert.ok(links.every((h) => h.startsWith('https://www.youtube.com/results?search_query=')));
   assert.ok(!/google|analytics|gtag|fonts\./i.test(html.replace(/youtube\.com/g, '')));
+});
+
+// Report a bug: the intake is faked here. Never send to the live bugs.victis.systems from a test.
+function writeBug(p, text) {
+  p.d.getElementById('report-bug').click();
+  const ta = p.d.getElementById('vrb-text');
+  assert.ok(ta, 'the Report a bug screen opens');
+  ta.value = text;
+  ta.dispatchEvent(new p.w.Event('input'));
+  p.d.querySelector('.vrb-send').click();
+  return new Promise((r) => setTimeout(r, 50));
+}
+
+test('Report a bug sends only what its screen shows, to the bug intake', async () => {
+  const calls = [];
+  const p = page({ bugKit: true, fetch: async (url, o) => { calls.push({ url, body: JSON.parse(o.body) }); return { ok: true, status: 200 }; } });
+  await writeBug(p, 'The week chart shows the wrong day after midnight.');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://bugs.victis.systems/report');
+  assert.deepEqual(Object.keys(calls[0].body).sort(), ['android', 'app', 'description', 'version']);
+  assert.equal(calls[0].body.app, 'victis-rest-life');
+  assert.equal(calls[0].body.version, '1.0.0');
+  assert.match(p.d.querySelector('.vrb [role=status]').textContent, /sent/);
+  assert.equal(p.w.VictisReportBug.pendingCount(), 0);
+});
+
+test('Report a bug written offline waits in the browser', async () => {
+  const p = page({ bugKit: true, fetch: async () => { throw new Error('offline'); } });
+  await writeBug(p, 'Loading a backup did nothing on my laptop.');
+  assert.match(p.d.querySelector('.vrb [role=status]').textContent, /offline/);
+  assert.equal(p.w.VictisReportBug.pendingCount(), 1);
 });
 
 test('open a backup, see last rest and the week, add, fix, delete, save', async () => {

@@ -1,6 +1,6 @@
 # Rest Life privacy
 
-Rest Life has no internet permission. Nothing it knows can leave your phone, except a backup or spreadsheet file you choose to save somewhere yourself.
+The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone. Nothing it knows can leave your phone, except a backup or spreadsheet file you choose to save somewhere yourself, or a bug report you write and send.
 
 ## What it reads
 
@@ -14,7 +14,11 @@ On the phone only: the screen on/off times of the last week, your rests (the new
 
 ## The computer page
 
-The page in `web/` opens a backup you choose and keeps it in that browser's local storage. It sends nothing anywhere and loads nothing from outside.
+The page in `web/` opens a backup you choose and keeps it in that browser's local storage. It sends nothing anywhere except a bug report you write and send, and loads nothing from outside.
+
+## Report a bug
+
+Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send. Nothing else is sent: no name, email, location or anything that identifies you or your phone. With no connection, the report waits on the phone and sends by itself once you are back online.
 
 ## Links
 

@@ -43,7 +43,7 @@ class MainActivity : Activity() {
         /** A bed-mode night that started within this long goes at the top. */
         private const val FRESH_NIGHT_MS = 20 * 60 * 60 * 1000L
 
-        /** Plain YouTube searches, opened in the person's own browser. Rest Life itself has no internet. */
+        /** Plain YouTube searches, opened in the person's own browser. Rest Life itself never contacts YouTube. */
         val LEARN_MORE = listOf(
             R.string.learn_sleep_basics to "https://www.youtube.com/results?search_query=sleep+hygiene+basics",
             R.string.learn_shift_work to "https://www.youtube.com/results?search_query=shift+work+sleep+tips",
@@ -56,6 +56,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        systems.victis.reportbug.BugReport.configure(this, "victis-rest-life", "Rest Life")
         store = Store(this)
         val pad = Ui.dp(this, 20f)
         column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -287,6 +288,8 @@ class MainActivity : Activity() {
             t.isClickable = true
             t.setOnClickListener { openLink(url) }
         }
+        line(getString(R.string.bug_line), 14f, Ui.MUTED)
+        button(getString(R.string.report_bug)) { systems.victis.reportbug.BugReport.open(this) }
         line(getString(R.string.about_line, versionName()), 13f, Ui.MUTED)
     }
 
